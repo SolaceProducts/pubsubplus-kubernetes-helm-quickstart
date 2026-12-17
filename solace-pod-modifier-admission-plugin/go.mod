@@ -4,9 +4,9 @@ go 1.26.0
 
 require (
 	github.com/mattbaird/jsonpatch v0.0.0-20200820163806-098863c1fc24
-	k8s.io/api v0.37.3
-	k8s.io/apimachinery v0.37.3
-	k8s.io/client-go v0.37.3
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
 )
 
 require (
