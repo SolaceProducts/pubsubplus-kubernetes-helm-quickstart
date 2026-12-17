@@ -17,6 +17,13 @@ solace:
   # Default value `false`, for this to be `true` `solace.redundancy` has to also be `true`.
   podDisruptionBudgetForHA: false
 
+  # solace.peerRestartGraceSeconds applies to HA deployments only. During a rolling update, a message
+  #  routing node that was already ready stays ready for up to this many seconds while a peer restarts,
+  #  so the pods keep restarting one at a time. Allow for pod termination (up to 1200s), volume attach,
+  #  image pull and broker startup. Must be a positive whole number of seconds, not a duration
+  #  such as "30m". Default: 1800
+  # peerRestartGraceSeconds: 1800
+
   # solace.systemScaling provides exact fine-grained specification of the event broker scaling parameters
   #   and the assigned CPU / memory resources to the Pod
   # if provided, these settings will OVERRIDE solace.size

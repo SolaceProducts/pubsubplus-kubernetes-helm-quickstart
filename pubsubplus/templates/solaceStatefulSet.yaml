@@ -110,6 +110,7 @@ spec:
         readinessProbe:
           initialDelaySeconds: 30
           periodSeconds: 5
+          timeoutSeconds: 10
           exec:
             command:
             - /mnt/disks/solace/readiness_check.sh

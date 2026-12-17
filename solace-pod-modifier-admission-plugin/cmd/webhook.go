@@ -179,24 +179,24 @@ func createPatch(pod *corev1.Pod) ([]byte, error) {
 
 	oldData, err := json.Marshal(pod)
 	if err != nil {
-		errorLogger.Printf(err.Error())
+		errorLogger.Print(err)
 		return []byte{}, err
 	}
 
 	newData, err := json.Marshal(initializedPod)
 	if err != nil {
-		errorLogger.Printf(err.Error())
+		errorLogger.Print(err)
 		return []byte{}, err
 	}
 	patch, err := jsonpatch.CreatePatch(oldData, newData)
 	if err != nil {
-		errorLogger.Printf(err.Error())
+		errorLogger.Print(err)
 		return []byte{}, err
 	}
 
 	patchBytes, err := json.Marshal(patch)
 	if err != nil {
-		errorLogger.Printf(err.Error())
+		errorLogger.Print(err)
 		return []byte{}, err
 	}
 

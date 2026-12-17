@@ -68,7 +68,7 @@ data:
     service_name=$(echo ${service} | sed 's/-//g')
     export redundancy_enable=yes
     export configsync_enable=yes
-    export redundancy_authentication_presharedkey_key=`cat /mnt/disks/secrets/admin/username_admin_password | awk '{x=$0;for(i=length;i<51;i++)x=x "0";}END{print x}' | base64` # Right-pad with 0s to 50 length
+    export redundancy_authentication_presharedkey_key=`cat /mnt/disks/secrets/admin/username_admin_password | awk '{x=$0;for(i=length;i<51;i++)x=x "0";}END{print x}' | base64 | tr -d '\n'` # Right-pad with 0s to 51 length
     export service_redundancy_firstlistenport='8300'
     export redundancy_group_node_${service_name}0_nodetype=message_routing
     export redundancy_group_node_${service_name}0_connectvia=${service}-0.${service}-discovery.${namespace}.svc:${service_redundancy_firstlistenport}
@@ -342,6 +342,25 @@ data:
     fi
     exec > >(tee -a ${LOG_FILE}) 2>&1 # Setup logging
     FINAL_ACTIVITY_LOGGED_TRACKING_FILE=/tmp/final_activity_state_logged
+    # Keep a node that has passed readiness ready while a peer restarts, so a rolling update does not delete it as unavailable
+    READY_LATCH_FILE=/tmp/readiness_latched
+    PEER_DOWN_SINCE_FILE=/tmp/peer_down_since
+{{- $grace := .Values.solace.peerRestartGraceSeconds | default 1800 }}
+{{- if or (le (int64 $grace) 0) (ne (float64 (int64 $grace)) (float64 $grace)) }}
+{{- fail (printf "solace.peerRestartGraceSeconds must be a positive whole number of seconds, got %v" $grace) }}
+{{- end }}
+    PEER_DOWN_GRACE_SECONDS={{ $grace | int }}
+
+    # Function to mark this node ready and start a fresh grace window for the next peer restart
+    latch_ready () {
+      touch ${READY_LATCH_FILE}
+      rm -f ${PEER_DOWN_SINCE_FILE}
+    }
+
+    # Function to fail readiness and clear all readiness state
+    fail_readiness () {
+      rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE} ${READY_LATCH_FILE} ${PEER_DOWN_SINCE_FILE}; exit 1
+    }
 
     # Function to read Kubernetes metadata labels
     get_label () {
@@ -373,7 +392,7 @@ data:
             -H "Content-Type:application/json-patch+json" \
             https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_PORT_443_TCP_PORT/api/v1/namespaces/$STATEFULSET_NAMESPACE/pods/$HOSTNAME ; then
             echo "`date` ERROR: ${APP}-Unable to update pod label, check access from pod to K8s API or RBAC authorization" >&2
-            rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+            fail_readiness
           fi
         fi
       fi
@@ -428,6 +447,7 @@ data:
           #exit 1 Removing as this may delay activity switch by 5 seconds
         fi
         set_label "active" "true"
+        latch_ready
         exit 0
         ;;
       "503")
@@ -439,7 +459,7 @@ data:
         echo "`date` WARN: ${APP}-HA Event Broker health check reported unexpected ${health_result}"
         set_label "active" "false"
         echo "`date` INFO: ${APP}-Changing pod label to inactive"
-        rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+        fail_readiness
     esac
     # At this point analyzing readiness after health check returned 503 - checking if Event Broker is Standby
     case "${node_ordinal}" in
@@ -462,9 +482,21 @@ data:
                 -v "/rpc-reply/rpc/show/redundancy/redundancy-status"`
         redundancystatus_results=`echo ${results} | xmllint -xpath "string(returnInfo/valueSearchResult)" -`
         if [ "${redundancystatus_results}" != "Up" ]; then
+          if [ -f ${READY_LATCH_FILE} ]; then
+            now=$(date +%s)
+            if [ ! -f ${PEER_DOWN_SINCE_FILE} ]; then
+              echo ${now} > ${PEER_DOWN_SINCE_FILE}
+              echo "`date` INFO: ${APP}-Redundancy state is not up while mate is active, staying ready for up to ${PEER_DOWN_GRACE_SECONDS}s while a peer restarts."
+            fi
+            if (( now - $(cat ${PEER_DOWN_SINCE_FILE}) < PEER_DOWN_GRACE_SECONDS )); then
+              exit 0
+            fi
+            echo "`date` WARN: ${APP}-Redundancy state not up for more than ${PEER_DOWN_GRACE_SECONDS}s."
+          fi
           echo "`date` INFO: ${APP}-Running checks.Redundancy state is not yet up."
-          rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+          fail_readiness
         fi
+        rm -f ${PEER_DOWN_SINCE_FILE}
         # Check config-sync status
         results=`/mnt/disks/solace/semp_query.sh -n admin -p ${password} -u http://localhost:8080 \
                 -q "<rpc><show><config-sync></config-sync></show></rpc>" \
@@ -487,7 +519,7 @@ data:
           local_messagevpn_total_insync=`echo ${localmessagevpn_result} | xmllint -xpath "string(returnInfo/valueSearchResult)" -`
           if [ "$messagevpn_total" -ne "$local_messagevpn_total_insync" ]; then
             echo "`date` INFO: ${APP}-Config-sync state is not in-sync locally."
-            rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+            fail_readiness
           fi
 
           echo "`date` INFO: ${APP}-Checking Config-sync Setup. Remote config-sync state check starting..."
@@ -505,7 +537,7 @@ data:
           remote_messagevpn_total_insync=`echo ${remotemessagevpn_result} | xmllint -xpath "string(returnInfo/valueSearchResult)" -`
           if [ "$remote_messagevpn_total" -ne "$remote_messagevpn_total_insync" ]; then
             echo "`date` INFO: ${APP}-Config-sync state is not in-sync for remote."
-            rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+            fail_readiness
           fi
         fi
         broker_version=$(/mnt/disks/solace/semp_query.sh -n admin -p ${password} -u http://localhost:8080 \
@@ -520,7 +552,7 @@ data:
           cluster_status=`echo ${cluster_status} | xmllint -xpath "string(returnInfo/valueSearchResult)" -`
           if [ "${cluster_status}" != "true" ] && [ "${cluster_status}" != "" ]; then
             echo "$(date) INFO: ${APP}-DMR cluster operational state is down"
-            rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+            fail_readiness
           fi
         fi
         if [[ "${broker_version}" -ge 11 ]]; then
@@ -531,7 +563,7 @@ data:
           cluster_sync_status=`echo ${cluster_sync_status} | xmllint -xpath "string(returnInfo/valueSearchResult)" -`
           if [ "${cluster_sync_status}" != "true" ] && [ "${cluster_sync_status}" != "" ]; then
             echo "$(date) INFO: ${APP}-DMR cluster is not in-sync"
-            rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+            fail_readiness
           fi
         fi
         # Pass readiness check
@@ -541,11 +573,12 @@ data:
           echo "`date` INFO: ${APP}-Server status check complete for this broker node"
           exit 1
         fi
+        latch_ready
         exit 0
         ;;
       *)
         echo "`date` WARN: ${APP}-Health check returned 503 and local activity state is: ${local_activity}, failing readiness check."
-        rm -f ${FINAL_ACTIVITY_LOGGED_TRACKING_FILE}; exit 1
+        fail_readiness
         ;;
     esac
 {{- else }}

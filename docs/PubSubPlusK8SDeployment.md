@@ -999,6 +999,15 @@ Use the `helm upgrade` command to upgrade/modify the event broker deployment: re
 
 For both version upgrade and modifications, the "RollingUpdate" strategy of the Kubernetes StatefulSet applies: pods in the StatefulSet are restarted with new values in reverse order of ordinals, which means for PubSubPlus first the monitoring node (ordinal 2), then backup (ordinal 1) and finally the primary node (ordinal 0).
 
+Each pod is restarted only after the previously restarted pod is ready again. During the upgrade, a message routing node that was already ready stays ready while a peer restarts, for up to `solace.peerRestartGraceSeconds` (default 1800 seconds). If a peer restart in your environment can take longer, for example because of a large broker size or a slow volume attach, increase this value. This keeps the restart order on Kubernetes 1.37 and later, where the `MaxUnavailableStatefulSet` feature is on by default and the StatefulSet controller would otherwise restart a node that is not ready straight away.
+
+> Note: on Kubernetes 1.37 and later, the first upgrade from chart version 3.10.x or earlier to 3.11.0 or later still runs with the old readiness check, because the running pods have not received it yet. For that one upgrade, restart the pods one at a time using the StatefulSet `partition` setting:
+> 1. Check the deployment is healthy: all three pods are `1/1` and exactly one has `active=true`: `kubectl get pods -n <namespace> -l app.kubernetes.io/instance=<release> -L active`
+> 2. Look up the StatefulSet name. It is `<release>-pubsubplus` by default, but `nameOverride`, `fullnameOverride` and long release names change it: `kubectl get statefulset -n <namespace> -l app.kubernetes.io/instance=<release> -o jsonpath='{.items[0].metadata.name}'`
+> 3. Allow only the monitoring node to restart, using the name from step 2: `kubectl patch statefulset/<statefulset> -n <namespace> -p '{"spec":{"updateStrategy":{"rollingUpdate":{"partition":2}}}}'`. If step 2 prints nothing or an error, or the patch fails, stop and check the name: do not run `helm upgrade` without the partition set.
+> 4. Run `helm upgrade` as usual, then wait until all three pods are `1/1` again.
+> 5. Set `partition` to `1`, wait until all three pods are `1/1`, then set it to `0` and wait again.
+
 For the next examples, assume a deployment has been created with some initial overrides for a development HA cluster:
 ```bash
 helm install my-release solacecharts/pubsubplus --set solace.size=dev,solace.redundancy=true

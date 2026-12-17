@@ -1,5 +1,5 @@
 # Build the pod-modifier binary
-FROM golang:1.17 as builder
+FROM golang:1.26 AS builder
 
 WORKDIR /workspace
 # Copy the Go Modules manifests
