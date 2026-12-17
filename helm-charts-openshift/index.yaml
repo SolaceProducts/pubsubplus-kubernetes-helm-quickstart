@@ -4,9 +4,9 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.718396725Z"
+    created: "2026-12-17T18:21:35.877357708Z"
     description: Deploy a single-node non-HA Solace Event Broker Software on OpenShift
-    digest: a22b8f2fa7b1ce20655f5dd32521da245b7d704af88e6f18f87f12db564f8179
+    digest: 3bf894660b436653f1969f8f46a213e3012b3c62d1ef615955cf4de03fd38af6
     home: https://dev.solace.com
     icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
     keywords:
@@ -32,16 +32,16 @@ entries:
     sources:
     - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
     urls:
-    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-3.10.0.tgz
-    version: 3.10.0
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-3.11.0.tgz
+    version: 3.11.0
   pubsubplus-openshift-dev:
   - annotations:
       charts.openshift.io/name: Solace Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.720534375Z"
+    created: "2026-12-17T18:21:35.879189187Z"
     description: Deploy a minimum footprint single-node non-HA Solace Event Broker
       Software on OpenShift for development purposes
-    digest: fd2893c53c8a76997f4491e806c5e369c2fbd47673084a8830a20f51cf0a2ac8
+    digest: 51960b08b34f943e26115b8fcb28919009ff7121a9c60096b113639e2aaa4287
     home: https://dev.solace.com
     icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
     keywords:
@@ -67,16 +67,16 @@ entries:
     sources:
     - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
     urls:
-    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-dev-3.10.0.tgz
-    version: 3.10.0
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-dev-3.11.0.tgz
+    version: 3.11.0
   pubsubplus-openshift-ha:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.722949627Z"
+    created: "2026-12-17T18:21:35.881659942Z"
     description: Deploy an HA redundancy group of Solace Event Broker Software on
       OpenShift
-    digest: 3a5f705faf25e0bc5f5669b3ab86547e63a2429fd266842018c09cd3d7163fd1
+    digest: 0cf3a17e061eceb5313367dece87caac77db944a2be6ec59bb81ad4c95cc5ca7
     home: https://dev.solace.com
     icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
     keywords:
@@ -102,6 +102,6 @@ entries:
     sources:
     - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
     urls:
-    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-ha-3.10.0.tgz
-    version: 3.10.0
-generated: "2026-07-29T21:49:30.709730076Z"
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts-openshift/pubsubplus-openshift-ha-3.11.0.tgz
+    version: 3.11.0
+generated: "2026-12-17T18:21:35.875426554Z"

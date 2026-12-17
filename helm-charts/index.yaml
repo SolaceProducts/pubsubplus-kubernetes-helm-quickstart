@@ -4,7 +4,41 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.770586208Z"
+    created: "2026-12-17T18:21:35.934743554Z"
+    description: Deploy a single-node non-HA Solace Event Broker Software onto a Kubernetes
+      Cluster
+    digest: f06960043727c1159e03dfc8ab3d8d94c4fab9a11c8b0a768dcf838f2f75d7c1
+    home: https://dev.solace.com
+    icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
+    keywords:
+    - solace
+    - pubsubplus
+    - pubsub+
+    - pubsub
+    - messaging
+    - advanced event broker
+    - event broker
+    - event mesh
+    - event streaming
+    - data streaming
+    - event integration
+    - middleware
+    kubeVersion: '>= 1.10.0-0'
+    maintainers:
+    - name: Solace Community Forum
+      url: https://solace.community/
+    - name: Solace Support
+      url: https://solace.com/support/
+    name: pubsubplus
+    sources:
+    - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
+    urls:
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-3.11.0.tgz
+    version: 3.11.0
+  - annotations:
+      charts.openshift.io/name: Solace Event Broker, non-HA
+    apiVersion: v2
+    created: "2026-12-17T18:21:35.932142118Z"
     description: Deploy a single-node non-HA Solace Event Broker Software onto a Kubernetes
       Cluster
     digest: 19b9f594a71c2dc87a011c60e2ef6f0bf64e0c4b55c97a4878cad0fa507523fa
@@ -38,7 +72,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.785295418Z"
+    created: "2026-12-17T18:21:35.949427457Z"
     description: Deploy a single-node non-HA Solace Event Broker Software onto a Kubernetes
       Cluster
     digest: 8b4f17b4de4ae75b5070be94f0a41ffb4464c8d4b3f919e7224de5f66036c38c
@@ -72,7 +106,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.784001789Z"
+    created: "2026-12-17T18:21:35.948086538Z"
     description: Deploy a single-node non-HA Solace Event Broker Software onto a Kubernetes
       Cluster
     digest: 180f011b72ab10ce4a795f6ff6cede3bf230b90b611b394e3605d251dce2f930
@@ -106,7 +140,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.782575564Z"
+    created: "2026-12-17T18:21:35.945743497Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 756cf5c758fd65d075b17cce2a33b2ba07c87fb9f5a0d9d7125bd0db78f13220
@@ -140,7 +174,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.780262358Z"
+    created: "2026-12-17T18:21:35.944500631Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 28c8b56a018f55de18456b65da6ba7906dd8256ea06c714b47a817ba615e39bd
@@ -174,7 +208,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.778965315Z"
+    created: "2026-12-17T18:21:35.943239961Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 01b8ea831aac54f73ae46ac33d4f6ac72195f8014791e38eda88aee278a8585b
@@ -208,7 +242,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.777791854Z"
+    created: "2026-12-17T18:21:35.941859099Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 20e8c81b842a5394264a53ec4f15ac8130e53965da560d98ab9686b3dbc21960
@@ -242,7 +276,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.776572696Z"
+    created: "2026-12-17T18:21:35.939952761Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: d3a3b97ca48e4f8b6111473b381143f298bb4fed113cfde1993a0bbbb72e3542
@@ -276,7 +310,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.774703384Z"
+    created: "2026-12-17T18:21:35.938801925Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 06327506eb602b517ccc1e250ce8145b7efcf82d7114819ef68ee2d777e8464d
@@ -310,7 +344,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.77368919Z"
+    created: "2026-12-17T18:21:35.937817067Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 992fdb1f371428fadb90ac797413e3330fb3db356bd77bbf3c6527c0aab94ed6
@@ -344,7 +378,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.772638632Z"
+    created: "2026-12-17T18:21:35.936768421Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 64cb084fdea03276ebf6c2938738abbcb7212fd4a7c306423a8817642c31785b
@@ -378,7 +412,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.771631969Z"
+    created: "2026-12-17T18:21:35.935757295Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: c2fd16cb106f74882faff82c6822520b1fbbc02a748f8b417a11aad42590e050
@@ -412,7 +446,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.768486765Z"
+    created: "2026-12-17T18:21:35.930560483Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: fe5ad2c478be9fcbbd02cf2f9241cf24e858ad374720feae779606f37ce64e5d
@@ -446,7 +480,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, non-HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.76736458Z"
+    created: "2026-12-17T18:21:35.92957314Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 554107cd013ad16b24ac181d87fe345f64e78fd110c44e0188f0cd0c95bdaa43
@@ -478,7 +512,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-3.0.0.tgz
     version: 3.0.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.766441551Z"
+    created: "2026-12-17T18:21:35.928661519Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: bc9a230b9149f24e1ff7dc47ac407b8784167aeafc6ce7032d7aa23ed67bc47c
@@ -509,7 +543,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.4.1.tgz
     version: 2.4.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.76571886Z"
+    created: "2026-12-17T18:21:35.927835215Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: a651f0a09d61e97bb3472ac260c1b07d71f0bca16db92b41a0f3845416339537
@@ -540,7 +574,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.4.0.tgz
     version: 2.4.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.764965943Z"
+    created: "2026-12-17T18:21:35.92608641Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 74e42353cf1c7e87f2365a681cdf786d6f98e8fd3f3cdadb58abb9cef7a08318
@@ -571,7 +605,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.3.0.tgz
     version: 2.3.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.764257853Z"
+    created: "2026-12-17T18:21:35.925420544Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 0040b1518f80af42c46e8c98b71d69299ef6b58daa06f512014777ffbfc662a3
@@ -602,7 +636,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.2.0.tgz
     version: 2.2.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.763502633Z"
+    created: "2026-12-17T18:21:35.924753938Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: cb9ad9703b5edf133e02afc374a0523078509886e1ab105408ded249217dd47a
@@ -633,7 +667,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.1.2.tgz
     version: 2.1.2
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.762805229Z"
+    created: "2026-12-17T18:21:35.924090737Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 77a27db26e532fa9583da0de34325ba65c505f0f3bd751a1a1e93014c1dd3a6e
@@ -664,7 +698,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.1.1.tgz
     version: 2.1.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.761640912Z"
+    created: "2026-12-17T18:21:35.923307373Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 20af6a23ad84fd76580e57503c59abb92f60dd3f1f9b8b1f0bbe8c1a77e6f922
@@ -695,7 +729,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-2.1.0.tgz
     version: 2.1.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.760397408Z"
+    created: "2026-12-17T18:21:35.922506347Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 34254d4ad03da9c9a27546b9e5b6331b8d457d7d8c05c67c043a824c8f6e2348
@@ -729,7 +763,41 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.795515965Z"
+    created: "2026-12-17T18:21:35.961941949Z"
+    description: Deploy a minimum footprint single-node non-HA Solace Event Broker
+      Software onto a Kubernetes Cluster for development purposes
+    digest: b7165de4313c889411264daa134589899da54e6d7490587939109a0a1745d6de
+    home: https://dev.solace.com
+    icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
+    keywords:
+    - solace
+    - pubsubplus
+    - pubsub+
+    - pubsub
+    - messaging
+    - advanced event broker
+    - event broker
+    - event mesh
+    - event streaming
+    - data streaming
+    - event integration
+    - middleware
+    kubeVersion: '>= 1.10.0-0'
+    maintainers:
+    - name: Solace Community Forum
+      url: https://solace.community/
+    - name: Solace Support
+      url: https://solace.com/support/
+    name: pubsubplus-dev
+    sources:
+    - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
+    urls:
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-3.11.0.tgz
+    version: 3.11.0
+  - annotations:
+      charts.openshift.io/name: Solace Event Broker for Developers
+    apiVersion: v2
+    created: "2026-12-17T18:21:35.959379416Z"
     description: Deploy a minimum footprint single-node non-HA Solace Event Broker
       Software onto a Kubernetes Cluster for development purposes
     digest: 2af9f4dc9092df06d74865d9b043029322c5e6dc16cc5ad35544d0772c8931bd
@@ -763,7 +831,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.809692109Z"
+    created: "2026-12-17T18:21:35.977054768Z"
     description: Deploy a minimum footprint single-node non-HA Solace Event Broker
       Software onto a Kubernetes Cluster for development purposes
     digest: 59c9485620572159eae42e3b2bd1eaa64546d08247877f1e3d45c0be3b113be3
@@ -797,7 +865,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.808305953Z"
+    created: "2026-12-17T18:21:35.975690807Z"
     description: Deploy a minimum footprint single-node non-HA Solace Event Broker
       Software onto a Kubernetes Cluster for development purposes
     digest: e4be53423ffaadcd565b3103140b25160534804f03b1435ebd4254f61a7537e4
@@ -831,7 +899,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.806439045Z"
+    created: "2026-12-17T18:21:35.973306224Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 1a1b0bb0f17cbeac1f9e8b8ae635a4f8af4311ae577b348fa2926980397e024a
@@ -865,7 +933,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.805198995Z"
+    created: "2026-12-17T18:21:35.971926653Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 71e1d5e622f524d0cbd27d4d91adf545b1ef8017b35e17dba9c83a11fe2440fa
@@ -899,7 +967,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.803946889Z"
+    created: "2026-12-17T18:21:35.970538918Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 1d93e337cfedc643473a5c1f32cf360edc257844ab5f01214273756ab4c56d93
@@ -933,7 +1001,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.8027612Z"
+    created: "2026-12-17T18:21:35.969328171Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 0a88b1fa93032af9e29729f24503b845fea638f66f00588a261a4851931d9a99
@@ -967,7 +1035,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.800880295Z"
+    created: "2026-12-17T18:21:35.967113596Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 95834f6690a7f55a0ad3107f1e80f8f11a77d0dd09e18c1903c88e92cf519656
@@ -1001,7 +1069,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.799568405Z"
+    created: "2026-12-17T18:21:35.965948734Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: c1b0bf5aef3026abccbf46ed4df96516579c906f47741e58a405dc63ab08eca7
@@ -1035,7 +1103,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.798554672Z"
+    created: "2026-12-17T18:21:35.964970409Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: dffbbbc0ae7014d26fd2cdeed718201e1d7a6be25cc05fe6543e8368632163bf
@@ -1069,7 +1137,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.797571133Z"
+    created: "2026-12-17T18:21:35.963996451Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 51d5c551b69b3f670435839d9e0a5c94e596052e153e19e947735f34b4495b38
@@ -1103,7 +1171,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.796560014Z"
+    created: "2026-12-17T18:21:35.962984613Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 1c41fe03746acdfbaa0ed435de8359968a1fe26ccc7e9e02faad9c752b3e26d9
@@ -1137,7 +1205,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.793278802Z"
+    created: "2026-12-17T18:21:35.957816976Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 86431dbce82fc701c345890ae4da49d154af042cef7dbf94687963f0f5ea3c31
@@ -1171,7 +1239,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker for Developers
     apiVersion: v2
-    created: "2026-07-29T21:49:30.792332519Z"
+    created: "2026-12-17T18:21:35.956856183Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: edacaa4c93aba823a1fcf9a1f94dc2ba8b4e59f84af6ed6754c5e157b8ffe106
@@ -1203,7 +1271,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-3.0.0.tgz
     version: 3.0.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.79145645Z"
+    created: "2026-12-17T18:21:35.955945713Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster for development purposes
     digest: d25c64b696ccba97f0050e001f8b3b81bbe05c3e5c40c0ddd6ab2a1f87b86e30
@@ -1234,7 +1302,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.4.1.tgz
     version: 2.4.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.790758014Z"
+    created: "2026-12-17T18:21:35.955174552Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster for development purposes
     digest: 3aa7cfbc9474cd4c42bd1f88879aa890be9c0f2d240d9df841dab04975674109
@@ -1265,7 +1333,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.4.0.tgz
     version: 2.4.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.790036594Z"
+    created: "2026-12-17T18:21:35.953487442Z"
     description: Deploy a single-node non-HA Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster for development purposes
     digest: d3f46179c32d2f36e8192a9a2e988268ee916afed88b983a5059b869cdff11a4
@@ -1296,7 +1364,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.3.0.tgz
     version: 2.3.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.789319721Z"
+    created: "2026-12-17T18:21:35.952760793Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: e9123be52f0ee4046aeaa5beba79a6ad3b04027a1add4c8aef4584bd9ee60fba
@@ -1327,7 +1395,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.2.0.tgz
     version: 2.2.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.788466756Z"
+    created: "2026-12-17T18:21:35.952120164Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 4788098b29c3873d042094625c4d8cd47d2622a58da708d38636c3ac2a37c5c5
@@ -1358,7 +1426,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.1.2.tgz
     version: 2.1.2
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.787224158Z"
+    created: "2026-12-17T18:21:35.951450321Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: 1576de792dacdad32f9ffc3436918eb27f5528c3e1a63be1e93dc57b5738e714
@@ -1389,7 +1457,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.1.1.tgz
     version: 2.1.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.786573543Z"
+    created: "2026-12-17T18:21:35.950780628Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: c2c71e8816889a5ee886be2fc1a788f27fa5c7b2b8cce55da5339d207685873e
@@ -1420,7 +1488,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-dev-2.1.0.tgz
     version: 2.1.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.785948226Z"
+    created: "2026-12-17T18:21:35.950144367Z"
     description: Deploy a minimum footprint single-node non-HA Solace PubSub+ Event
       Broker Software onto a Kubernetes Cluster for development purposes
     digest: a4de30c2f87f244e140aec128c818951abfdb28674602a16f1e0e22acb9663d6
@@ -1454,7 +1522,41 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.819255446Z"
+    created: "2026-12-17T18:21:35.989363688Z"
+    description: Deploy an HA redundancy group of Solace Event Broker Software onto
+      a Kubernetes Cluster
+    digest: 0e3ab84878ce4ddad33905f1b4f599653cc1e68766d19e57eb2d0258bbd79281
+    home: https://dev.solace.com
+    icon: https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/images/solace.png
+    keywords:
+    - solace
+    - pubsubplus
+    - pubsub+
+    - pubsub
+    - messaging
+    - advanced event broker
+    - event broker
+    - event mesh
+    - event streaming
+    - data streaming
+    - event integration
+    - middleware
+    kubeVersion: '>= 1.10.0-0'
+    maintainers:
+    - name: Solace Community Forum
+      url: https://solace.community/
+    - name: Solace Support
+      url: https://solace.com/support/
+    name: pubsubplus-ha
+    sources:
+    - https://github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart
+    urls:
+    - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-3.11.0.tgz
+    version: 3.11.0
+  - annotations:
+      charts.openshift.io/name: Solace Event Broker, HA
+    apiVersion: v2
+    created: "2026-12-17T18:21:35.986775448Z"
     description: Deploy an HA redundancy group of Solace Event Broker Software onto
       a Kubernetes Cluster
     digest: 202ac57435c63f5766b123133d205fda638e5bc2e09df5fbd2532d0e221f9f2b
@@ -1488,7 +1590,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.835261444Z"
+    created: "2026-12-17T18:21:36.003950303Z"
     description: Deploy an HA redundancy group of Solace Event Broker Software onto
       a Kubernetes Cluster
     digest: 90f4e4363380cc48ee1e710f758acaabb941b36aed430eadba332b2b88e5de06
@@ -1522,7 +1624,7 @@ entries:
   - annotations:
       charts.openshift.io/name: Solace Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.833905423Z"
+    created: "2026-12-17T18:21:36.002550666Z"
     description: Deploy an HA redundancy group of Solace Event Broker Software onto
       a Kubernetes Cluster
     digest: 89725c55a6ebc9442771fa1303547d186f7d51c73eac06fa71dd4831c9a430d0
@@ -1556,7 +1658,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.831756702Z"
+    created: "2026-12-17T18:21:36.000276362Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 278d1e5f796765e5f16aa4c445b14a86c29ad31766b574f75267c6b691703e6b
@@ -1590,7 +1692,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.830386419Z"
+    created: "2026-12-17T18:21:35.999061768Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 7c69b928f0c2c2c54500841c758fbbafe48ff4f3c007eb9870d1cc2010028288
@@ -1624,7 +1726,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.829088114Z"
+    created: "2026-12-17T18:21:35.997816157Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 832351f7651ece9f9975d3d5f2a8d03412d87d6b717ea2dbc000ca0c6d543e90
@@ -1658,7 +1760,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.827863157Z"
+    created: "2026-12-17T18:21:35.996660792Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 439bf0f2563c6f1d3e20d2587672b6e6bd34edc3d094ce700e4a92764147eb27
@@ -1692,7 +1794,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.825475536Z"
+    created: "2026-12-17T18:21:35.994607309Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 58399f81f37296e0a6e54b9cafe26265cc4a8531d807ebd8eb679b506716cc2b
@@ -1726,7 +1828,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.824342326Z"
+    created: "2026-12-17T18:21:35.993461683Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 47f38aafbb3631aacf7087bf8248e3219acf301ffd5dada666c3e1c6c948e769
@@ -1760,7 +1862,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.823333399Z"
+    created: "2026-12-17T18:21:35.99243589Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 2b93a84738d953303205dd0bdd1d4619d769f39b4865a2d44a5fa4565f816b3c
@@ -1794,7 +1896,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.82230894Z"
+    created: "2026-12-17T18:21:35.991410046Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 0dcbea4952146cc5e9aa10aa8a3b80e03772ae89a48aa3a467d0764af8867658
@@ -1828,7 +1930,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.820882299Z"
+    created: "2026-12-17T18:21:35.990371689Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 1b9bdb994c80678619297f47ecf10d7294ae6059d80f0d3641c8375e51df18bb
@@ -1862,7 +1964,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.817611538Z"
+    created: "2026-12-17T18:21:35.985254395Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 72c3750cf439daa57f274de334d272b5950688cc73346f42966b75de969c6646
@@ -1896,7 +1998,7 @@ entries:
   - annotations:
       charts.openshift.io/name: PubSub+ Event Broker, HA
     apiVersion: v2
-    created: "2026-07-29T21:49:30.816664294Z"
+    created: "2026-12-17T18:21:35.98428731Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: af9861fbdb9e9d0f0c12a113aa15c49e3f50be9c96b1ee3a5d4b12b52067d9bf
@@ -1928,7 +2030,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-3.0.0.tgz
     version: 3.0.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.815802235Z"
+    created: "2026-12-17T18:21:35.983397779Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: d359b1cee1ab1c4aa5ef1f9e3083a5e95533bdecb729d772c2afc8d99fdde877
@@ -1959,7 +2061,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.4.1.tgz
     version: 2.4.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.815020786Z"
+    created: "2026-12-17T18:21:35.982621028Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 2405dff1b37308fa2894e01cc7a6501e4166ea075380d0576bc9849d81128d6f
@@ -1990,7 +2092,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.4.0.tgz
     version: 2.4.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.813571522Z"
+    created: "2026-12-17T18:21:35.981311307Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 1315c8f1bdfd7794359603cdd2cf90f6ee14cb96f444e97b88e54ec43678f55d
@@ -2021,7 +2123,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.3.0.tgz
     version: 2.3.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.812923701Z"
+    created: "2026-12-17T18:21:35.980374809Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 8d5132c6f3cf41ea8f99e3cf23e9c5421a30ac2b04181282c6431345bbeb5da4
@@ -2052,7 +2154,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.2.0.tgz
     version: 2.2.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.812270643Z"
+    created: "2026-12-17T18:21:35.979726116Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: b17839bf9d844bf919ba8fdf4c99c1a3a26ec3918ef94f7881aca18a6d4c8253
@@ -2083,7 +2185,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.1.2.tgz
     version: 2.1.2
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.811591886Z"
+    created: "2026-12-17T18:21:35.979094513Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 3a2704f80ec4d9162dc0fee54330e3df4dacf5a79455a957c18530c9b828628e
@@ -2114,7 +2216,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.1.1.tgz
     version: 2.1.1
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.810958327Z"
+    created: "2026-12-17T18:21:35.978405615Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 360ee386d22df7a4bd423aa55ef6cffec937b6827c9cef53b92d0a33d21eb38d
@@ -2145,7 +2247,7 @@ entries:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.1.0.tgz
     version: 2.1.0
   - apiVersion: v1
-    created: "2026-07-29T21:49:30.810313871Z"
+    created: "2026-12-17T18:21:35.977730221Z"
     description: Deploy an HA redundancy group of Solace PubSub+ Event Broker Software
       onto a Kubernetes Cluster
     digest: 27d8b9222a5463da4bfff519b2958931edc102db27cfd46e4f591e6351359060
@@ -2175,4 +2277,4 @@ entries:
     urls:
     - https://solaceproducts.github.io/pubsubplus-kubernetes-helm-quickstart/helm-charts/pubsubplus-ha-2.0.0.tgz
     version: 2.0.0
-generated: "2026-07-29T21:49:30.759501319Z"
+generated: "2026-12-17T18:21:35.921637895Z"
