@@ -626,8 +626,9 @@ Complete the broker's FIPS configuration once all pods are `1/1` ready. The [FIP
 
     For the `pubsubplus-dev` and `pubsubplus-ha` charts, the service and secret names use `<release>-pubsubplus-dev` and `<release>-pubsubplus-ha`. If you set `solace.usernameAdminPasswordSecretName`, read the password from that secret instead.
 
-    The change persists across pod restarts. Leave plain-text SEMP on port 8080 enabled: the chart needs it. The readiness check and the HA role checks call it on `localhost` inside the pod, and the liveness probe is a TCP check that the kubelet makes on port 8080 of the pod IP. Block it from other workloads in the next step instead.
-3. **Block the plain-text ports with a NetworkPolicy.** Leaving a port out of `service.ports` only removes it from the main Service. The broker still listens on its pod IP, so any workload that can reach the pod can connect to plain-text SEMP on port 8080 and to any plain-text port still enabled; in an HA deployment the `-discovery` names resolve to those pod IPs. Apply an ingress [NetworkPolicy](//kubernetes.io/docs/concepts/services-networking/network-policies/) that allows only the TLS ports your clients use and, in an HA deployment, the links between the broker pods. Your cluster's network plugin must enforce NetworkPolicy; on a plugin that does not, the policy is accepted and has no effect. For example:
+    The change persists across pod restarts. Leave plain-text SEMP on port 8080 enabled: the chart needs it. The readiness check and the HA role checks call it on `localhost` inside the pod, and the liveness probe is a TCP check that the kubelet makes on port 8080 of the pod IP. Block it from other workloads in step 4 instead.
+3. **Check TLS on the HA links.** In an HA deployment, Config-Sync between the nodes connects over the TLS SMF port 55443, and the mate link (port 8741) and the redundancy group (ports 8300 to 8302) use TLS. Check that `show config-sync` and `show redundancy detail` report SSL enabled on each message routing node. If one of them does not, enable it in the [Solace CLI](#solace-cli-access) of the primary and the backup node, with `ssl` under `configure/redundancy/mate-link` or under `configure/config-sync`, as described in [Configuring HA Groups](//docs.solace.com/Features/HA-Redundancy/Configuring-HA-Groups.htm). Do this before the next step: its NetworkPolicy allows Config-Sync only on the TLS port 55443.
+4. **Block the plain-text ports with a NetworkPolicy.** Leaving a port out of `service.ports` only removes it from the main Service. The broker still listens on its pod IP, so any workload that can reach the pod can connect to plain-text SEMP on port 8080 and to any plain-text port still enabled; in an HA deployment the `-discovery` names resolve to those pod IPs. Apply an ingress [NetworkPolicy](//kubernetes.io/docs/concepts/services-networking/network-policies/) that allows only the TLS ports your clients use and, in an HA deployment, the links between the broker pods. Your cluster's network plugin must enforce NetworkPolicy; on a plugin that does not, the policy is accepted and has no effect. For example:
 
     ```yaml
     apiVersion: networking.k8s.io/v1
@@ -646,7 +647,7 @@ Complete the broker's FIPS configuration once all pods are `1/1` ready. The [FIP
       - ports:
         - port: 1943
         - port: 55443
-      # HA only: the mate link, the redundancy group and Config-Sync between the broker pods
+      # HA only: the mate link, the redundancy group (TCP, and UDP on 8301 and 8302) and Config-Sync between the broker pods
       - from:
         - podSelector:
             matchLabels:
@@ -656,11 +657,13 @@ Complete the broker's FIPS configuration once all pods are `1/1` ready. The [FIP
         - port: 8741
         - port: 8300
           endPort: 8302
+        - port: 8301
+          endPort: 8302
+          protocol: UDP
         - port: 55443
     ```
 
     For the `pubsubplus-dev` and `pubsubplus-ha` charts, `app.kubernetes.io/name` is `pubsubplus-dev` or `pubsubplus-ha`. Traffic from the pod's own node is always allowed, so the liveness probe keeps working, and the chart's scripts reach port 8080 on `localhost`, which the policy does not filter.
-4. **Check TLS on the HA links.** In an HA deployment, Config-Sync between the nodes connects over the TLS SMF port 55443, and the mate link (port 8741) and the redundancy group (ports 8300 to 8302) use TLS. Check that `show config-sync` and `show redundancy detail` report SSL enabled on each message routing node. If one of them does not, enable it in the [Solace CLI](#solace-cli-access) of the primary and the backup node, with `ssl` under `configure/redundancy/mate-link` or under `configure/config-sync`, as described in [Configuring HA Groups](//docs.solace.com/Features/HA-Redundancy/Configuring-HA-Groups.htm).
 
 #### Verifying FIPS mode
 
@@ -698,7 +701,7 @@ To check what a client negotiates, connect to a TLS port, for example with `open
 #### FIPS mode limits
 
 * FIPS mode is supported only for self-managed software event brokers.
-* Plain-text SEMP on port 8080 stays enabled, because the chart's probes and scripts use it. Block it from other workloads with the NetworkPolicy in step 3 of [After the first start](#after-the-first-start).
+* Plain-text SEMP on port 8080 stays enabled, because the chart's probes and scripts use it. Block it from other workloads with the NetworkPolicy in step 4 of [After the first start](#after-the-first-start).
 * Changing a running non-FIPS deployment to FIPS mode, or the reverse, is not supported through `helm upgrade`. TLS and system scaling are applied only at the broker's first start: deploy a new broker on new volumes.
 
 ### The Solace Event Broker Docker image
