@@ -15,8 +15,8 @@ For reference, see `pubsubplus/values.yaml` from [values.yaml](values.yaml).
 | `environmentVariables.INSIGHTS_AGENT_API_KEY` | The API key for your Solace Insights subscription. Available from the Solace Cloud Console. Required in standard mode; optional when `forwarding.enabled=true`. |                                              |
 | `environmentVariables.INSIGHTS_AGENT_SITE`    | The site location where broker metrics and logs will flow. Available from the Solace Cloud Console. Required in standard mode; optional when `forwarding.enabled=true`. |                                              |
 | `environmentVariables.INSIGHTS_AGENT_TAGS`    | Tags for metrics and logs. Available from the Solace Cloud Console.                                 |                                              |
-| `image.repository`                            | The image repository for the Insights Agent container                                               | `gcr.io/gcp-maas-prod/solace-insights-agent` |
-| `image.tag`                                   | The image tag for the Insights Agent container. Use a `.fips` tag (e.g. `latest.fips`) with the FIPS broker image, see [FIPS brokers](#fips-brokers). | `latest`              |
+| `image.repository`                            | The image repository for the Insights Agent container. Use `gcr.io/gcp-maas-prod/solace-insights-agent-fips` with the FIPS broker image, see [FIPS brokers](#fips-brokers). | `gcr.io/gcp-maas-prod/solace-insights-agent` |
+| `image.tag`                                   | The image tag for the Insights Agent container                                                      | `latest`                                     |
 | `image.pullSecretName`                        | The name of the image pull secret for the Insights Agent container                                  | `gcr-reg-secret`                             |
 | `image.pullPolicy`                            | Image pull policy for the Insights Agent container (`Always`, `IfNotPresent`, `Never`). Set to `IfNotPresent`/`Never` for air-gapped clusters with pre-loaded images. | `Always`            |
 | `resources.requests.cpu`                      | The minimum CPU resource required by the `insights-agent` container.                                | `200m`                                       |
@@ -242,30 +242,33 @@ Use this when a broker restart is acceptable.
 ## FIPS brokers
 
 When the broker runs the FIPS broker image, run the FIPS build of the Insights Agent next to
-it. It is published in the same repository as the standard agent, under `.fips` tags:
-`latest.fips` follows the latest release, and each release is also tagged `<version>.fips`
-(for example `0.9.86.fips`, the first FIPS release). Only the tag changes, so the same pull
-secret works:
+it. It is published in its own repository, `gcr.io/gcp-maas-prod/solace-insights-agent-fips`,
+with the same tags as the standard agent: `latest` follows the latest release, and each
+release is also tagged with its version. Only the repository changes; it is in the same
+registry, so the same pull secret works:
 
 ```yaml
 insights:
   enabled: true
   image:
-    # Pin a release in production, e.g. 0.9.86.fips
-    tag: latest.fips
+    repository: gcr.io/gcp-maas-prod/solace-insights-agent-fips
+    # Pin a release in production, e.g. <version>
+    tag: latest
   environmentVariables:
     INSIGHTS_AGENT_API_KEY: "<your-api-key>"
     INSIGHTS_AGENT_SITE: "datadoghq.com"
     INSIGHTS_AGENT_TAGS: "<your-tags>"
 ```
 
-`latest` without the suffix stays on the standard agent; the chart does not pick the FIPS
-build for you.
+The default repository stays on the standard agent; the chart does not pick the FIPS build
+for you. The first FIPS releases were published as `.fips` tags (for example `0.9.86.fips`)
+in the standard repository. Those tags stay where they are but no longer receive releases, so
+move to the `-fips` repository to get new ones.
 
 How the FIPS build differs from the standard one:
 
 - It is based on the Datadog Agent FIPS image, and its OTel collector is built with the Go
-  Cryptographic Module. As of `0.9.86.fips` these are the OpenSSL FIPS provider 3.1.2 (CMVP
+  Cryptographic Module. As of release 0.9.86 these are the OpenSSL FIPS provider 3.1.2 (CMVP
   certificate #4985) and the Go Cryptographic Module v1.0.0 (CMVP certificate #5247). TLS key
   exchange is limited to FIPS-approved groups.
 - The agent verifies the TLS certificates of the Datadog endpoints it sends to; the standard

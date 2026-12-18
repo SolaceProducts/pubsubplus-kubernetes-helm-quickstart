@@ -303,10 +303,10 @@ insights:
     #   INSIGHTS_AGENT_LOGS_CONFIG_ADDITIONAL_ENDPOINTS: '[{"api_key":"<key1>","host":"agent-http-intake.logs.<site>","use_compression":true,"compression_level":2}]'
 
   image:
-    # Image repository for the Insights Agent container
+    # Image repository for the Insights Agent container. With the FIPS broker image use the FIPS build of the agent,
+    # gcr.io/gcp-maas-prod/solace-insights-agent-fips (see INSIGHTS.md, FIPS brokers)
     repository: gcr.io/gcp-maas-prod/solace-insights-agent
-    # Image tag for the Insights Agent container. With the FIPS broker image use the FIPS build of the agent,
-    # e.g. latest.fips or <version>.fips (see INSIGHTS.md, FIPS brokers)
+    # Image tag for the Insights Agent container
     tag: latest
     # Image pull secret name for the Insights Agent container. The pull secret is available from the Solace Cloud Console.
     pullSecretName: gcr-reg-secret

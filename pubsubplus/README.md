@@ -131,3 +131,6 @@ For more ways to override default chart values, refer to [Customizing the Helm C
 
 ## Configuring Insights
 To configure Insights, please see [INSIGHTS.md](INSIGHTS.md).
+
+## Deploying in FIPS mode
+To run the FIPS event broker image on nodes in FIPS mode, see [Deploying in FIPS mode](//github.com/SolaceProducts/pubsubplus-kubernetes-helm-quickstart/blob/master/docs/PubSubPlusK8SDeployment.md#deploying-in-fips-mode).

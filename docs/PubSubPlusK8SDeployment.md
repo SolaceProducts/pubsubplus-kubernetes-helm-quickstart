@@ -35,6 +35,12 @@ Contents:
     + [Enabling use of TLS to access broker services](#enabling-use-of-tls-to-access-broker-services)
       - [Setting up TLS](#setting-up-tls)
       - [Rotating the server key](#rotating-the-server-key)
+    + [Deploying in FIPS mode](#deploying-in-fips-mode)
+      - [FIPS prerequisites](#fips-prerequisites)
+      - [FIPS values](#fips-values)
+      - [After the first start](#after-the-first-start)
+      - [Verifying FIPS mode](#verifying-fips-mode)
+      - [FIPS mode limits](#fips-mode-limits)
     + [The Solace Docker image](#the-solace-docker-image)
       - [Using a public registry](#using-a-public-registry)
       - [Using private registries](#using-private-registries)
@@ -520,6 +526,183 @@ In the event the server key or certificate need to be rotated a new Kubernetes s
 Next, if using the same secret name, the broker Pods need to be restarted, one at a time waiting to reach `1/1` availability before continuing on the next one: starting with the Monitor (ordinal -2), followed by the node in backup role with `active=false` label, and finally the third node. If using a new secret name, the [modify deployment](#modifying-or-upgrading-a-deployment) procedure can be used and an automatic rolling update will follow these steps restarting the nodes one at a time.
 
 > Note: a pod restart will result in provisioning the server certificate from the secret again so it will revert back from any other server certificate that may have been provisioned on the broker through other mechanism.
+
+### Deploying in FIPS mode
+
+The Solace Event Broker can run in FIPS mode on Kubernetes with this chart. FIPS mode needs the FIPS container image, a separate product from the regular software event broker; its image name ends in `-fips`, for example `solace-pubsub-enterprise-fips`. The image runs Red Hat's FIPS 140-3 certified OpenSSL module, and the broker operates in FIPS mode when the node it runs on is in FIPS mode. FIPS mode is a Controlled Availability feature: contact Solace to obtain the FIPS container image and its product key. The requirements and checks are described in [FIPS Compliance](//docs.solace.com/Security/FIPS-Compliance-Overview.htm) in the Solace documentation; this section shows how to meet them with the chart.
+
+#### FIPS prerequisites
+
+* **Nodes in FIPS mode.** The broker pods must run on nodes whose kernel is in FIPS mode: `cat /proc/sys/crypto/fips_enabled` on the node returns `1`. If only some nodes in the cluster are in FIPS mode, keep the broker pods on them with `solace.affinity` and, if those nodes are tainted, `solace.tolerations`.
+* **The FIPS container image.** Load the image into a registry your cluster can pull from, as in [Using private registries](#using-private-registries), and create an image pull secret if the registry requires one, as in [Using ImagePullSecrets for signed images](#using-imagepullsecrets-for-signed-images).
+* **A FIPS product key** from Solace. The broker starts and uses the FIPS module without one, but it is not FIPS compliant: the key makes the broker load the FIPS-compliant version of its internal components. See [Product Keys](//docs.solace.com/Admin/Product-Key.htm).
+* **A server certificate from your own PKI**, meeting your FIPS policy: for example an RSA key of at least 2048 bits, signed with SHA-256 or stronger. Do not use certificates signed with MD5 or SHA-1. The certificate's subject alternative names must include every hostname clients use to reach the broker, for example `<release>-pubsubplus`, `<release>-pubsubplus.<namespace>`, `<release>-pubsubplus.<namespace>.svc` and `<release>-pubsubplus.<namespace>.svc.cluster.local` for clients inside the cluster, where the service name is `<release>-pubsubplus-dev` or `<release>-pubsubplus-ha` for those chart variants. Package it in a TLS secret as in [Setting up TLS](#setting-up-tls).
+
+#### FIPS values
+
+TLS and the [system scaling](#deployment-scaling) parameters are applied only when the broker starts for the first time, on an empty volume. Set them in the values of the first installation. Changing them later with `helm upgrade` does not change a running broker; a new deployment on new volumes does.
+
+First create a secret holding the FIPS product key. The broker reads it through the `productkey` configuration key, which, like other configuration keys, is read only at the broker's first start, so the secret must exist before you install. Reading the key into a variable keeps it out of your shell history and the process list:
+
+```bash
+printf 'FIPS product key: '; read -rs PRODUCT_KEY; echo
+kubectl create secret generic <my-productkey-secret> --from-file=productkey=<(printf '%s' "$PRODUCT_KEY")
+unset PRODUCT_KEY
+```
+
+Then install with values such as these. Keep all `solace` settings in one `solace:` block: a second `solace:` block in the same file replaces the first one without a warning, and a `solace:` block with only comments under it removes the chart's `solace` defaults, so the chart fails to render.
+
+```yaml
+image:
+  repository: <private-registry>/<path>/solace-pubsub-enterprise-fips
+  tag: <FIPS image tag>
+  pullSecretName: <pull-secret-name>
+solace:
+  # Set solace.size or solace.systemScaling for your workload, as in Deployment scaling
+  size: prod1k
+  # Passes the FIPS product key to every broker node, including the backup and monitoring nodes of an HA deployment
+  extraEnvVarsSecret: <my-productkey-secret>
+  # If only some nodes are in FIPS mode, keep the broker on them, for example:
+  # affinity:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #       - matchExpressions:
+  #         - key: <FIPS node label>
+  #           operator: In
+  #           values:
+  #           - "true"
+tls:
+  enabled: true
+  serverCertificatesSecret: <my-tls-secret>
+service:
+  # ClusterIP, or an internal load balancer; see below
+  type: ClusterIP
+  # Expose the TLS ports only; add the TLS ports of the other services that your clients use
+  ports:
+    - servicePort: 1943
+      containerPort: 1943
+      protocol: TCP
+      name: tls-semp
+    - servicePort: 55443
+      containerPort: 55443
+      protocol: TCP
+      name: tls-smf
+```
+
+See [Deployment scaling](#deployment-scaling) for the `solace.size` values.
+
+Notes:
+
+* **Expose the TLS ports only.** The chart's default `service.ports` include the plain-text ports, and the default `service.type` is `LoadBalancer`, which on many providers puts all of them, SSH included, on a load balancer reachable from the internet. For a FIPS deployment, list only the TLS ports in `service.ports` as above, and use `ClusterIP` or an [internal load balancer](//kubernetes.io/docs/concepts/services-networking/service/#internal-load-balancer) through `service.annotations`, for example `service.beta.kubernetes.io/aws-load-balancer-internal: "true"` on AWS. Some providers cannot change an existing load balancer from internet-facing to internal in place; on those, set `service.type` to `ClusterIP` first so the load balancer is deleted, then back to `LoadBalancer` with the annotation.
+* **Ingress.** If you use [Ingress](#using-ingress-to-access-event-broker-services), use TLS passthrough or re-encryption, so that the connection to the broker uses TLS.
+* **Clients.** Clients must connect over TLS 1.3, or over TLS 1.2 with an ECDHE cipher suite using AES, and must offer a NIST curve such as P-256 or P-384 for the key exchange. The broker refuses ChaCha20 cipher suites, RSA key exchange, and clients that offer only X25519.
+* **`helm test`.** The chart's test checks plain-text SEMP through the `service.ports` entry named `tcp-semp`, which the values above leave out, so `helm test` fails on this deployment. Check SEMP over TLS instead, as in [After the first start](#after-the-first-start).
+* **Insights.** To monitor a FIPS broker with Solace Insights, use the FIPS build of the Insights Agent: see [FIPS brokers](../pubsubplus/INSIGHTS.md#fips-brokers).
+
+#### After the first start
+
+Complete the broker's FIPS configuration once all pods are `1/1` ready. The [FIPS Compliance](//docs.solace.com/Security/FIPS-Compliance-Overview.htm) page gives each step:
+
+1. **Check the cipher suites.** On a node in FIPS mode, `show ssl supported-cipher-suites` in the [Solace CLI](#solace-cli-access) lists only FIPS-approved suites. If it lists others, the broker is not in FIPS mode: check the node and the image. To narrow the list further, see [Configuring Cipher Suites for Inbound Connections](//docs.solace.com/Security/Configuring-Cipher-Suites-for-Inbound-Connections.htm).
+2. **Disable the plain-text messaging services.** The broker starts with the plain-text SMF, Web Transport, MQTT, AMQP and REST services enabled. Disable them in each Message VPN, for example over SEMP on the TLS port. With a `ClusterIP` service, reach it through a port-forward, in another terminal:
+
+    ```bash
+    kubectl port-forward svc/<release>-pubsubplus 1943:1943
+    ```
+
+    Then send the change. `--resolve` sends the request to the port-forward while curl still checks the server certificate against the service's name, and the admin password goes to curl on its standard input, so it stays out of your shell history and the process list. curl reads that input as a config file, where a quoted value treats `\` as an escape, so the `sed` escapes any `"` or `\` in the password:
+
+    ```bash
+    BROKER=<release>-pubsubplus.<namespace>.svc
+    ADMIN_PASSWORD=$(kubectl get secret <release>-pubsubplus-secrets -o jsonpath='{.data.username_admin_password}' | base64 -d)
+    printf 'user = "admin:%s"\n' "$(printf '%s' "$ADMIN_PASSWORD" | sed 's/[\\"]/\\&/g')" | curl -K - --cacert <ca.crt> --resolve "$BROKER:1943:127.0.0.1" \
+      -H 'Content-Type: application/json' -X PATCH "https://$BROKER:1943/SEMP/v2/config/msgVpns/default" -d '{
+        "serviceSmfPlainTextEnabled": false, "serviceWebPlainTextEnabled": false,
+        "serviceMqttPlainTextEnabled": false, "serviceMqttWebSocketEnabled": false,
+        "serviceAmqpPlainTextEnabled": false, "serviceRestIncomingPlainTextEnabled": false}'
+    unset ADMIN_PASSWORD
+    ```
+
+    For the `pubsubplus-dev` and `pubsubplus-ha` charts, the service and secret names use `<release>-pubsubplus-dev` and `<release>-pubsubplus-ha`. If you set `solace.usernameAdminPasswordSecretName`, read the password from that secret instead.
+
+    The change persists across pod restarts. Leave plain-text SEMP on port 8080 enabled: the chart needs it. The readiness check and the HA role checks call it on `localhost` inside the pod, and the liveness probe is a TCP check that the kubelet makes on port 8080 of the pod IP. Block it from other workloads in step 4 instead.
+3. **Check TLS on the HA links.** In an HA deployment, Config-Sync between the nodes connects over the TLS SMF port 55443, and the mate link (port 8741) and the redundancy group (ports 8300 to 8302) use TLS. Check that `show config-sync` and `show redundancy detail` report SSL enabled on each message routing node. If one of them does not, enable it in the [Solace CLI](#solace-cli-access) of the primary and the backup node, with `ssl` under `configure/redundancy/mate-link` or under `configure/config-sync`, as described in [Configuring HA Groups](//docs.solace.com/Features/HA-Redundancy/Configuring-HA-Groups.htm). Do this before the next step: its NetworkPolicy allows Config-Sync only on the TLS port 55443.
+4. **Block the plain-text ports with a NetworkPolicy.** Leaving a port out of `service.ports` only removes it from the main Service. The broker still listens on its pod IP, so any workload that can reach the pod can connect to plain-text SEMP on port 8080 and to any plain-text port still enabled; in an HA deployment the `-discovery` names resolve to those pod IPs. Apply an ingress [NetworkPolicy](//kubernetes.io/docs/concepts/services-networking/network-policies/) that allows only the TLS ports your clients use and, in an HA deployment, the links between the broker pods. Your cluster's network plugin must enforce NetworkPolicy; on a plugin that does not, the policy is accepted and has no effect. For example:
+
+    ```yaml
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: <release>-pubsubplus-fips
+    spec:
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: pubsubplus
+          app.kubernetes.io/instance: <release>
+      policyTypes:
+      - Ingress
+      ingress:
+      # Client TLS ports, the same as in service.ports; add a "from" to limit them to your clients' namespaces or pods
+      - ports:
+        - port: 1943
+        - port: 55443
+      # HA only: the mate link, the redundancy group (TCP, and UDP on 8301 and 8302) and Config-Sync between the broker pods
+      - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: pubsubplus
+              app.kubernetes.io/instance: <release>
+        ports:
+        - port: 8741
+        - port: 8300
+          endPort: 8302
+        - port: 8301
+          endPort: 8302
+          protocol: UDP
+        - port: 55443
+    ```
+
+    For the `pubsubplus-dev` and `pubsubplus-ha` charts, `app.kubernetes.io/name` is `pubsubplus-dev` or `pubsubplus-ha`. Traffic from the pod's own node is always allowed, so the liveness probe keeps working, and the chart's scripts reach port 8080 on `localhost`, which the policy does not filter.
+
+#### Verifying FIPS mode
+
+Check each broker pod; replace `<pod>` with its name:
+
+```bash
+# The node's kernel is in FIPS mode: prints 1
+kubectl exec <pod> -c pubsubplus -- cat /proc/sys/crypto/fips_enabled
+# The FIPS module is in use: lists "Red Hat Enterprise Linux 9 - OpenSSL FIPS Provider" with status active
+kubectl exec <pod> -c pubsubplus -- openssl list -providers
+```
+
+Check that the NetworkPolicy blocks plain-text SEMP from other workloads: from a temporary pod, a connection to port 8080 on a broker pod's IP times out, while the TLS SEMP port answers:
+
+```bash
+POD_IP=$(kubectl get pod <pod> -o jsonpath='{.status.podIP}')
+kubectl run fips-check --rm -i --restart=Never --image=curlimages/curl -- \
+  sh -c "curl -s -m 5 -o /dev/null http://$POD_IP:8080/ && echo '8080 OPEN' || echo '8080 blocked'; \
+         curl -sk -m 5 -o /dev/null https://$POD_IP:1943/ && echo '1943 reachable'"
+```
+
+In the [Solace CLI](#solace-cli-access) of each broker node:
+
+| Command | What to check |
+| --- | --- |
+| `show product-key` | The FIPS product key is installed |
+| `show ssl supported-cipher-suites` | Only FIPS-approved suites are listed, for example `ECDHE-RSA-AES256-GCM-SHA384` and no ChaCha20 or RSA key exchange suites |
+| `show ssl server-certificate` | The server certificate is configured |
+| `show message-vpn <vpn-name> service` | The plain-text services are down, `Disabled at vpn` |
+| `show service` | The `S` (SSL) column is `Y` for every service that is up (`U` in the `O` column), except plain-text SEMP on port 8080, which the chart needs, and the health check on port 5550, which serves inside the pod |
+| `show config-sync` and `show redundancy detail` | HA only, on the primary and backup nodes: SSL is enabled for Config-Sync and for the mate link |
+
+To check what a client negotiates, connect to a TLS port, for example with `openssl s_client -connect <broker-host>:55443`: a FIPS broker negotiates `TLSv1.3` with `TLS_AES_256_GCM_SHA384` with a current client, and refuses the handshake for a cipher suite that is not FIPS-approved, such as `-tls1_2 -cipher ECDHE-RSA-CHACHA20-POLY1305`. These checks do not show that every process of the broker uses the FIPS module; contact Solace for audit attestation.
+
+#### FIPS mode limits
+
+* FIPS mode is supported only for self-managed software event brokers.
+* Plain-text SEMP on port 8080 stays enabled, because the chart's probes and scripts use it. Block it from other workloads with the NetworkPolicy in step 4 of [After the first start](#after-the-first-start).
+* Changing a running non-FIPS deployment to FIPS mode, or the reverse, is not supported through `helm upgrade`. TLS and system scaling are applied only at the broker's first start: deploy a new broker on new volumes.
 
 ### The Solace Event Broker Docker image
 

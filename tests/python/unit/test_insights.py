@@ -207,12 +207,10 @@ def test_service_publish_not_ready_addresses(render_helm_template, test_values):
         assert "publishNotReadyAddresses" not in disabled_service["spec"]
 
 
-@pytest.mark.parametrize("tag", ["latest.fips", "0.9.86.fips"])
-def test_insights_fips_tag_uses_default_repository_and_pull_secret(
-    render_helm_template, tag
-):
-    # The INSIGHTS.md "FIPS brokers" example: only the tag changes, the repository
-    # and the pull secret stay on their defaults.
+@pytest.mark.parametrize("tag", ["latest", "0.9.87"])
+def test_insights_fips_repository_keeps_tag_and_pull_secret(render_helm_template, tag):
+    # The INSIGHTS.md "FIPS brokers" example: only the repository changes, the tag
+    # scheme and the pull secret stay as for the standard agent.
     values = {
         "insights": {
             "enabled": True,
@@ -221,7 +219,10 @@ def test_insights_fips_tag_uses_default_repository_and_pull_secret(
                 "INSIGHTS_AGENT_SITE": "datadoghq.com",
                 "INSIGHTS_AGENT_TAGS": "dev test",
             },
-            "image": {"tag": tag},
+            "image": {
+                "repository": "gcr.io/gcp-maas-prod/solace-insights-agent-fips",
+                "tag": tag,
+            },
         }
     }
     resources = render_helm_template(values)
@@ -231,5 +232,5 @@ def test_insights_fips_tag_uses_default_repository_and_pull_secret(
     ]["spec"]
     agent = next(c for c in pod_spec["containers"] if c["name"] == "insights-agent")
 
-    assert agent["image"] == f"gcr.io/gcp-maas-prod/solace-insights-agent:{tag}"
+    assert agent["image"] == f"gcr.io/gcp-maas-prod/solace-insights-agent-fips:{tag}"
     assert {"name": "gcr-reg-secret"} in pod_spec["imagePullSecrets"]
